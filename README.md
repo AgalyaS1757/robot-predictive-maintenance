@@ -29,7 +29,6 @@ AI4I 2020 Predictive Maintenance Dataset (UCI Machine Learning Repository):
 
 ## Results (2,000 held-out test machines, 68 real failures)
 
-## Results (2,000 held-out test machines, 68 real failures)
 
 **Model comparison (default 0.5 threshold)**
 
