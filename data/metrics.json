@@ -1,0 +1,8 @@
+{
+  "threshold": 0.1,
+  "total_cost": 92000,
+  "caught": 63,
+  "missed": 5,
+  "false_alarms": 84,
+  "tuned_pr_auc": 0.878
+}
