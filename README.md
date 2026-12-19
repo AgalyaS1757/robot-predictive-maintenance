@@ -29,12 +29,24 @@ AI4I 2020 Predictive Maintenance Dataset (UCI Machine Learning Repository):
 
 ## Results (2,000 held-out test machines, 68 real failures)
 
+## Results (2,000 held-out test machines, 68 real failures)
+
+**Model comparison (default 0.5 threshold)**
+
 | Model | PR-AUC | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Logistic Regression (baseline) | [FILL] | 0.18 | 0.88 | 0.30 |
-| Random Forest (tuned) | [FILL] | 0.43 | 0.93 | 0.59 |
+| Logistic Regression (baseline) | 0.434 | 0.178 | 0.882 | 0.296 |
+| Random Forest | 0.872 | 0.966 | 0.824 | 0.889 |
+| Gradient Boosting | 0.903 | 1.000 | 0.794 | 0.885 |
+| Random Forest (tuned) | 0.878 | n/a | n/a | n/a |
 
-Decision threshold: **[FILL]**
+Tree models far outperform the linear baseline on PR-AUC, which suggests failures
+depend on non-linear combinations of torque, speed and wear.
+
+**Cost-optimised operating point (tuned Random Forest, threshold = 0.10)**
+
+Assuming a missed failure costs 10,000 and a false alarm costs 500
+(illustrative values), the cost-minimising threshold is 0.10.
 
 | Outcome | Count |
 |---|---|
@@ -43,13 +55,19 @@ Decision threshold: **[FILL]**
 | False alarms | 84 |
 | Correct no-alert | 1,848 |
 
-Compared with the baseline, the tuned model catches more failures and cuts
-false alarms by roughly two thirds. Under the assumed costs, total cost drops
-from about 215,000 to 92,000.
+At this threshold: recall 0.93, precision 0.43, total cost 92,000. A higher
+threshold gives fewer false alarms but misses more failures; the right balance
+depends on real downtime and inspection costs.
 
-**Top drivers of failure (SHAP):** [FILL feature 1], [FILL feature 2],
-[FILL feature 3]. [FILL one sentence, e.g. "High torque combined with heavy
-tool wear is the strongest failure signal."]
+![Cost vs threshold](images/cost_vs_threshold.png)
+
+**Top drivers of failure (Random Forest feature importance):**
+rotational speed (0.215), torque (0.199) and mechanical power (0.172), followed
+by tool wear (0.142). Failures are driven mainly by the operating load on the
+machine, with wear as an additional factor.
+
+![Feature importance](images/feature_importance.png)
+![SHAP summary](images/shap_summary.png)
 
 ## Dashboard
 Screenshots coming soon.
