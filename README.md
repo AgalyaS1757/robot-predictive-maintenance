@@ -52,7 +52,7 @@ from about 215,000 to 92,000.
 tool wear is the strongest failure signal."]
 
 ## Dashboard
-![Overview](dashboard/overview.png)
+Screenshots coming soon.
 
 ## How to run
 1. Open `notebook.ipynb` in Google Colab (or locally)
